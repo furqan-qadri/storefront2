@@ -17,21 +17,21 @@ class ProductSerializer(serializers.ModelSerializer):
     #     decimal_places=2, source='unit_price')
     class Meta:
         model=Product
-        fields=['id', 'title','unit_price','price_with_tax','collection']
+        fields=['id', 'title','unit_price','price_with_tax','collection','inventory','slug','description']
     price_with_tax=serializers.SerializerMethodField(method_name='calculate_tax')
     # collection=serializers.PrimaryKeyRelatedField(
     #     queryset=Collection.objects.all()
     # )
     # collection=serializers.StringRelatedField()
     #for nested object
-    collection=CollectionSerializer()
+    # collection=CollectionSerializer()
     
     
     def calculate_tax(self,product:Product):
         return product.unit_price * Decimal(1.1)
     
-    def validate(self, data):
-        if data['title'] != "furqan":  # Keep != but change the message
-            raise serializers.ValidationError('Title must be "furqan"')
-        return data
+    # def validate(self, data):
+    #     if data['title'] != "furqan":  # Keep != but change the message
+    #         raise serializers.ValidationError('Title must be "furqan"')
+    #     return data
     
